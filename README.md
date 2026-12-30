@@ -17,7 +17,7 @@ The Python package and its command are both named `chromfig`.
 > Compare every figure whose values you use with its overlay image. The numbers are in
 > [How reliable is it?](#how-reliable-is-it)
 
-<img src="docs/images/example_overlay_two_panels.png" width="900" alt="Overlay of a synthetic two-panel figure: stacked chromatograms in panel A and a critical diagram with two series in panel B">
+<!-- <img src="docs/images/example_overlay_two_panels.png" width="900" alt="Overlay of a synthetic two-panel figure: stacked chromatograms in panel A and a critical diagram with two series in panel B"> -->
 
 *An overlay: the figure crop with the result drawn on top of it. This figure is synthetic (a case of
 ChromFig's own benchmark, drawn from known data and embedded in the PDF as a 150 dpi JPEG image),

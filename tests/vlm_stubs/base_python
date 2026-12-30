@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# stub for /project/<account>/miniconda3/bin/python: only "-m venv DIR" is supported
+echo "[stub base_python] $*" >> "$STUB_LOG"
+[[ "$1" == "-m" && "$2" == "venv" ]] || { echo "stub base python: unsupported $*" >&2; exit 1; }
+mkdir -p "$3/bin" && cp "$STUB_DIR/venv_python" "$3/bin/python" && chmod +x "$3/bin/python"

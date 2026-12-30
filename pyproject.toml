@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chromfig"
+version = "0.1.0"
+description = "Locate, classify and digitize chromatograms and critical diagrams from research-paper PDFs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Dillon Baker"}]
+dependencies = [
+    "pymupdf>=1.24.3",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pillow>=10.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+# Optional second OCR engine (ocr_engine "rapid" or "combined"); local CPU models bundled in the wheel.
+# Pinned because token geometry and the bundled models depend on the version.
+rapid = ["rapidocr==3.10.0", "onnxruntime==1.31.1"]
+
+[project.scripts]
+chromfig = "chromfig.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"chromfig.vlm" = ["job/*.py", "job/*.sh", "job/*.lock", "job/*.template", "job/*.example", "job/README.md", "job/prompts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:pymupdf.*"]

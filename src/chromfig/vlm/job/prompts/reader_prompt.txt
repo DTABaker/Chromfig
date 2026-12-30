@@ -1,0 +1,33 @@
+=== SYSTEM ===
+You transcribe scientific figures into JSON. You report only what is printed or drawn. You never estimate data values and you write "unknown" or null instead of guessing. You answer with one JSON object and nothing else.
+=== USER ===
+The image is one figure from a polymer chromatography paper (<<LABEL>>). Return one JSON object with these fields.
+
+panels: every plot, table or drawing in the image, in reading order (left to right, then top to bottom). For each panel:
+- panel_letter: the printed panel letter without brackets ("a", "B"); "" if none is printed.
+- is_inset: false for a normal panel; true for a small plot drawn inside another plot. List an inset as its own panel, after its host.
+- host_letter: for an inset, the panel_letter of the plot it sits in ("" if that plot has no printed letter); "" for a normal panel.
+- plot_kind: xy_lines (continuous curves only), xy_markers (marker symbols, joined by lines or not), xy_mixed (curves and markers), contour_map, waterfall_3d, stick_spectrum, bar_chart, table, scheme_or_drawing, other.
+- box: the panel including its axis labels.
+- x_axis, y_axis, y2_axis: y2_axis is a second y axis with its own tick labels (usually on the right); null if absent. x_axis or y_axis is null if the panel has none. Each axis has:
+  - title: exactly as printed, unit part included. Write subscripts as _{...} and superscripts as ^{...}, e.g. "M_{w} (g mol^{-1})", "log M", "t_{R} / min", "elution volume (mL)". Keep Greek letters and symbols as Unicode characters. A common multiplier printed at the end of the axis or next to its title (e.g. "×10^{3}") belongs in the title, not in the tick labels: write the tick labels as printed without it. null if no title is printed.
+  - Several panels sharing one printed axis title or one printed row of tick labels: repeat that title and those tick labels in every panel they apply to.
+  - unit: only the unit, e.g. "mL", "min", "g mol^{-1}", "%"; null if none.
+  - scale: linear; log (equal steps are factors of 10, e.g. labels 10^{3}, 10^{4} or 1000, 10000); none (no numeric tick labels); unknown. Decide from the tick labels, not from the title: an axis whose title contains log (e.g. "log M") and whose labels are 2, 3, 4 is linear (it is a linear axis of a logarithmic quantity).
+  - tick_labels: the numeric tick labels exactly as printed, in order along the axis (x left to right, y bottom to top), e.g. ["0", "5", "10"] or ["10^{3}", "10^{4}"]. [] if none.
+- series: one entry per data series in the plot area: per legend entry, or per visually distinct curve or set of markers. A line drawn through markers is part of those markers (kind markers_with_line), not a separate series. NOT series: legend symbols, text and letters, arrows, the frame, axes, grid lines, table rules, chemical structures. For each series:
+  - kind: curve, markers, markers_with_line, fitted_line (a straight or smooth fit line drawn separately from markers), bars, sticks, unknown.
+  - color: one plain word (black, grey, red, blue, green, orange, purple, magenta, cyan, brown, ...).
+  - line_style: solid, dashed, dotted, dash_dot, none, unknown.
+  - marker_shape: none, circle, square, triangle_up, triangle_down, diamond, cross, plus, star, asterisk, other, unknown. marker_fill: filled, open, none, unknown.
+  - legend_label: the legend text (or the label printed next to the curve) that belongs to this series; null if none.
+  - y_axis: primary, secondary or unknown.
+- n_series: the number of entries in series.
+- legend: present (true/false), entries (the text of each entry, in order), box (null if no legend).
+- non_data: other elements in or next to the plot: annotation_text, arrow, chemical_structure, table, panel_letter, peak_label, other; each with its text (null if none) and box.
+
+notes: one short sentence on anything you could not read, or "".
+
+Boxes are [left, top, right, bottom] as fractions from 0 to 1 of the image width and height, origin top-left; approximate boxes are fine.
+Output shape (example values only):
+{"panels": [{"panel_letter": "a", "is_inset": false, "host_letter": "", "plot_kind": "xy_lines", "box": [0.0, 0.0, 0.5, 1.0], "x_axis": {"title": "V_{e} (mL)", "unit": "mL", "scale": "linear", "tick_labels": ["10", "15", "20"]}, "y_axis": {"title": "RI signal", "unit": null, "scale": "none", "tick_labels": []}, "y2_axis": null, "n_series": 1, "series": [{"kind": "curve", "color": "black", "line_style": "solid", "marker_shape": "none", "marker_fill": "none", "legend_label": null, "y_axis": "primary"}], "legend": {"present": false, "entries": [], "box": null}, "non_data": [{"type": "panel_letter", "text": "a", "box": [0.01, 0.01, 0.04, 0.06]}]}], "notes": ""}

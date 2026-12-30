@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure review: run</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfbf9;--fg:#1d1d1b;--muted:#66645e;--card:#ffffff;--line:#d9d7d0;--accent:#2b5f8a;
+--rev:#9a3412;--rev-bg:#fdebd8;--ok:#1f6b3a;--ok-bg:#e1f2e6;--part:#5b4a00;--part-bg:#f3ecc8;--no:#4b5563;--no-bg:#eceae5;--err:#b42318;--warn:#a15c00;--note:#fff8c5}
+@media (prefers-color-scheme:dark){:root{--bg:#18191b;--fg:#e6e4df;--muted:#a3a19b;--card:#222326;--line:#3a3b3f;--accent:#8fbbe0;
+--rev:#f6ad7b;--rev-bg:#4a2a17;--ok:#8fd6a5;--ok-bg:#1c3a27;--part:#e8d68a;--part-bg:#3d3714;--no:#c4c7cc;--no-bg:#33353a;--err:#ff9b8f;--warn:#f0c060;--note:#5a5320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px;overflow-wrap:anywhere}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.2rem;margin:28px 0 4px}h3{font-size:1.05rem;margin:0}h4{font-size:.92rem;margin:10px 0 4px}
+a{color:var(--accent)}code{font:12px/1.4 ui-monospace,Consolas,monospace}
+.muted{color:var(--muted)}.lead{max-width:62em}
+.must{border-left:4px solid var(--warn);padding:6px 12px;background:var(--card);max-width:62em}
+.must p{margin:4px 0}
+.totals{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-width:90px}
+.tot .n{display:block;font-size:1.3rem;font-weight:600}.tot .l{font-size:.82rem;color:var(--muted)}
+.warnbox,.runnotes{border:1px solid var(--warn);border-radius:6px;padding:6px 12px;background:var(--card)}
+details.key,details.pdfs{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.keygrid ul{margin:6px 0;padding-left:0;list-style:none}.keygrid li{margin:4px 0}
+.sw{display:inline-block;width:22px;height:12px;vertical-align:middle;margin-right:4px;background:#fff;box-shadow:0 0 0 2px #fff}.sw.line{height:0;margin-bottom:3px}
+.sw.note{background:#ffffcc;border:1px solid #d6d08a}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}
+table{border-collapse:collapse;margin-top:6px;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:3px 10px;text-align:left}
+#filters{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+#filters label{white-space:nowrap}#filters input[type=search]{font:inherit;padding:3px 8px;min-width:16em;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg)}
+[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;scroll-margin-top:150px}
+details.pdfs{overflow-x:auto}
+.card .src{margin:2px 0 6px;color:var(--fg);font-size:.9rem}.anchor{color:inherit;text-decoration:none}
+.status{display:inline-block;font-size:.75rem;font-weight:600;border-radius:10px;padding:1px 8px;vertical-align:middle;background:var(--no-bg);color:var(--no)}
+.st-digitized{background:var(--ok-bg);color:var(--ok)}.st-partial{background:var(--part-bg);color:var(--part)}.st-review{background:var(--rev-bg);color:var(--rev)}
+.caption{margin:4px 0;max-width:70em;font-size:.92rem}.caption summary{font-weight:400;cursor:pointer}
+.reason{margin:2px 0;font-size:.9rem}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.shot figcaption{font-size:.8rem;color:var(--muted)}
+.noimg{display:flex;align-items:center;justify-content:center;min-height:120px;border:1px dashed var(--line);color:var(--muted)}
+ul.reasons,ul.panels{margin:2px 0;padding-left:20px}ul.reasons li,ul.panels li{margin:2px 0}ul.msgs{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.where{color:var(--muted)}
+.code{color:var(--muted);font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 3px;margin-left:2px}
+.sev-error{color:var(--err);border-color:var(--err)}.sev-warning{color:var(--warn)}
+.audit{margin:2px 0 4px;font-size:.88rem}.audit p{margin:2px 0}.audit ul{margin:0;padding-left:18px}
+.links{margin:6px 0 0}.missing{margin:6px 0 0;padding-left:20px;color:var(--err);font-size:.88rem}
+@media (max-width:760px){.shots,.keygrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Figure review: run</h1>
+<p class="lead">This page lists every figure that chromfig found in this run, with the image it read, an overlay of what it read, and the reasons to check it. It was made from the files in this folder only; nothing was re-computed. Click an image to open it at full size.</p>
+<div class="must"><p><strong>The numbers in this run are digitized estimates of what is drawn in the published figures, not the original measurements.</strong></p><p><strong>The self-check (ink audit) is a warning layer: when it says nothing about a figure, that does not mean the figure is correct.</strong></p></div>
+<div class="totals"><div class="tot"><span class="n">1</span><span class="l">PDFs</span></div><div class="tot"><span class="n">6</span><span class="l">figures found</span></div><div class="tot"><span class="n">1</span><span class="l">digitized</span></div><div class="tot"><span class="n">3</span><span class="l">partial</span></div><div class="tot"><span class="n">1</span><span class="l">unsupported</span></div><div class="tot"><span class="n">1</span><span class="l">failed</span></div><div class="tot"><span class="n">3</span><span class="l">review recommended</span></div></div>
+
+<details class="key"><summary>What the statuses mean</summary><ul><li><strong>digitized</strong>: every plot panel was read with numeric axes and nothing flagged puts a value in doubt</li><li><strong>partial</strong>: some values were exported, but at least one panel is doubtful, has no numeric y scale, failed or is out of scope</li><li><strong>unsupported</strong>: every panel is a plot type (or a picture) this pipeline does not digitize</li><li><strong>failed</strong>: no values could be exported</li><li><strong>review recommended</strong>: a warning or error puts an exported value in doubt, or a plot may have been missed; look at the overlay before using the values</li></ul></details>
+<details class="key" open><summary>How to read the overlay</summary><div class="keygrid"><ul><li><span class="sw" style="border:2px solid #00c000"></span> green box: the plot area, the region inside the axes where values were read</li><li><span class="sw" style="border:2px dashed #ff9000"></span> orange dashed box: the whole panel, with its labels</li><li><span class="sw line" style="border-top:2px solid #00d0ff"></span> cyan: the axis lines found, and tick marks without a usable number</li><li><span class="sw line" style="border-top:2px solid #0060ff"></span> blue tick with its number: a tick label used to calibrate the axis (the number is what was read)</li><li><span class="sw line" style="border-top:2px solid #ff0000"></span> red tick with its number: a label that was read but not used in the calibration of this axis (it disagreed with the other ticks, the labels could not be trusted for a calibration, or the scale was taken from an aligned panel)</li><li><span class="dot" style="background:#ff0000"></span><span class="dot" style="background:#00b050"></span><span class="dot" style="background:#0050ff"></span><span class="dot" style="background:#ff00ff"></span><span class="dot" style="background:#ff8000"></span><span class="dot" style="background:#00b8c8"></span> series: each exported series is redrawn in a strong colour chosen to differ from the printed ink, as a thin line (curves) or open circles (markers), with its id (s1, s2, …) at its end; short strokes across points are error bars</li><li><span class="sw note"></span> pale yellow note: panel id, class, figure status, and for each axis its scale, the ticks used and rejected and the calibration residual in pixels (rms and max); “audit: n flags” counts the self-check findings</li></ul><ul><li><strong>Dotted boxes</strong> mark places the self-check (ink audit) questions. It compares the exported series with the ink of the figure, can only add warnings and never changes a value:</li><li><span class="sw" style="border:2px dotted #800000"></span> ink that looks like data but no exported series explains it (a trace, a stretch of a trace or a dense mass of ink may be missing)</li><li><span class="sw" style="border:2px dotted #5a3200"></span> symbols of a repeated size that no exported series explains (a marker series may be missing)</li><li><span class="sw" style="border:2px dotted #707070"></span> exported points that sit on text or inside the legend</li><li><span class="sw" style="border:2px dotted #600060"></span> exported points with no ink near them (values may be invented or displaced, or the ink is very faint)</li><li><span class="sw" style="border:2px dotted #000000"></span> exported error bars with no drawn stroke along them</li><li><span class="sw" style="border:2px dotted #80ff00"></span> a trace with a doubtful shape (zig-zagging, or one trace split in two)</li></ul></div></details>
+<div id="filters" hidden><strong>Show:</strong><label><input type="radio" name="show" value="all" checked> all</label><label><input type="radio" name="show" value="review"> needs review</label><label><input type="radio" name="show" value="clean"> no review reason</label><label><input type="radio" name="show" value="nodata"> unsupported or failed</label><label>Filter: <input type="search" id="q" placeholder="PDF name or flag code"></label><span id="shown" class="muted"></span></div><noscript><p class="muted">JavaScript is off: all figures are shown, without filtering.</p></noscript>
+<section class="group" data-group="review"><h2>Review recommended (3)</h2><p class="muted">Look at the overlay of these figures before using their values. Most serious first: figures with the most error flags, then the most warnings.</p>
+<article class="card" id="fig1" data-group="review" data-search="paper.pdf paper p004_fig4 fig. 4 partial audit_series_on_frame">
+<header><h3><a class="anchor" href="#fig1">Fig. 4</a> <span class="status st-partial">partial</span> <span class="status st-review">review recommended</span></h3><p class="src">paper.pdf · page 4 · <span class="muted">p004_fig4</span></p></header>
+<p class="caption">Fig. 1. A chromatogram.</p>
+<p class="reason"><span class="muted">Status:</span> reason for partial</p>
+<p class="reason"><span class="muted">Figure class:</span> chromatogram</p>
+<div class="shots"><figure class="shot"><a href="run/paper/figures/p004_fig4.png" title="Open the full-size image"><img src="run/paper/figures/p004_fig4.png" loading="lazy" decoding="async" alt="Figure crop of Fig. 4"></a><figcaption>Figure crop (click for full size)</figcaption></figure><figure class="shot"><a href="run/paper/overlays/p004_fig4_overlay.png" title="Open the full-size image"><img src="run/paper/overlays/p004_fig4_overlay.png" loading="lazy" decoding="async" alt="Overlay of what was read from Fig. 4"></a><figcaption>Overlay (click for full size)</figcaption></figure></div>
+<div class="block"><h4>Why review is recommended</h4><ul class="reasons"><li><span class="where">panel main: series s1:</span> The series is a straight line on the plot frame or an axis line, not data. <code class="code sev-error" title="error">audit_series_on_frame</code></li></ul></div>
+<div class="block"><h4>Panel</h4><ul class="panels"><li><strong>Panel main</strong>: chromatogram; not digitized (failed)</li></ul></div>
+<p class="links"><a href="run/paper/data/p004_fig4.csv">CSV of values</a> · <a href="run/paper/metadata/p004_fig4.json">metadata JSON</a></p>
+</article>
+<article class="card" id="fig2" data-group="review" data-search="paper.pdf paper p006_fig6 fig. 6 partial caption_match_uncertain">
+<header><h3><a class="anchor" href="#fig2">Fig. 6</a> <span class="status st-partial">partial</span> <span class="status st-review">review recommended</span></h3><p class="src">paper.pdf · page 6 · <span class="muted">p006_fig6</span></p></header>
+<p class="caption">Fig. 1. A chromatogram.</p>
+<p class="reason"><span class="muted">Status:</span> reason for partial</p>
+<p class="reason"><span class="muted">Figure class:</span> chromatogram</p>
+<div class="shots"><figure class="shot"><a href="run/paper/figures/p006_fig6.png" title="Open the full-size image"><img src="run/paper/figures/p006_fig6.png" loading="lazy" decoding="async" alt="Figure crop of Fig. 6"></a><figcaption>Figure crop (click for full size)</figcaption></figure><figure class="shot"><a href="run/paper/overlays/p006_fig6_overlay.png" title="Open the full-size image"><img src="run/paper/overlays/p006_fig6_overlay.png" loading="lazy" decoding="async" alt="Overlay of what was read from Fig. 6"></a><figcaption>Overlay (click for full size)</figcaption></figure></div>
+<div class="block"><h4>Why review is recommended</h4><ul class="reasons"><li><span class="where">figure:</span> More than one caption or figure region could be paired; the match is a best guess. <code class="code sev-warning" title="warning">caption_match_uncertain</code></li></ul></div>
+<div class="block"><h4>Panel</h4><ul class="panels"><li><strong>Panel main</strong>: chromatogram; not digitized (failed)</li></ul></div>
+<p class="links"><a href="run/paper/data/p006_fig6.csv">CSV of values</a> · <a href="run/paper/metadata/p006_fig6.json">metadata JSON</a></p>
+</article>
+<article class="card" id="fig3" data-group="review" data-search="paper.pdf paper p002_fig2 fig. 2 partial calibration_failed">
+<header><h3><a class="anchor" href="#fig3">Fig. 2</a> <span class="status st-partial">partial</span> <span class="status st-review">review recommended</span></h3><p class="src">paper.pdf · page 2 · <span class="muted">p002_fig2</span></p></header>
+<p class="caption">Fig. 1. A chromatogram.</p>
+<p class="reason"><span class="muted">Status:</span> reason for partial</p>
+<p class="reason"><span class="muted">Figure class:</span> chromatogram</p>
+<div class="shots"><figure class="shot"><a href="run/paper/figures/p002_fig2.png" title="Open the full-size image"><img src="run/paper/figures/p002_fig2.png" loading="lazy" decoding="async" alt="Figure crop of Fig. 2"></a><figcaption>Figure crop (click for full size)</figcaption></figure><figure class="shot"><a href="run/paper/overlays/p002_fig2_overlay.png" title="Open the full-size image"><img src="run/paper/overlays/p002_fig2_overlay.png" loading="lazy" decoding="async" alt="Overlay of what was read from Fig. 2"></a><figcaption>Overlay (click for full size)</figcaption></figure></div>
+<div class="block"><h4>Why review is recommended</h4><ul class="reasons"><li><span class="where">panel main: y axis:</span> The tick labels did not support a valid monotonic calibration; see the message for the reason. <code class="code sev-warning" title="warning">calibration_failed</code></li></ul></div>
+<div class="block"><h4>Panel</h4><ul class="panels"><li><strong>Panel main</strong>: chromatogram; not digitized (failed)</li></ul></div>
+<p class="links"><a href="run/paper/data/p002_fig2.csv">CSV of values</a> · <a href="run/paper/metadata/p002_fig2.json">metadata JSON</a></p>
+</article>
+</section>
+<section class="group" data-group="clean"><h2>Data exported, no review reason (1)</h2><p class="muted">The pipeline found nothing that puts these values in doubt. That is not a proof that they are right; a quick look at the overlay is still worthwhile. A partial figure here still has limits that its status line states, for example y given only as a fraction of the plot height.</p>
+<article class="card" id="fig4" data-group="clean" data-search="paper.pdf paper p001_fig1 fig. 1 digitized">
+<header><h3><a class="anchor" href="#fig4">Fig. 1</a> <span class="status st-digitized">digitized</span></h3><p class="src">paper.pdf · page 1 · <span class="muted">p001_fig1</span></p></header>
+<p class="caption">Fig. 1. A chromatogram.</p>
+<p class="reason"><span class="muted">Status:</span> every plot panel was read with numeric axes and nothing flagged puts a value in doubt</p>
+<p class="reason"><span class="muted">Figure class:</span> chromatogram</p>
+<div class="shots"><figure class="shot"><a href="run/paper/figures/p001_fig1.png" title="Open the full-size image"><img src="run/paper/figures/p001_fig1.png" loading="lazy" decoding="async" alt="Figure crop of Fig. 1"></a><figcaption>Figure crop (click for full size)</figcaption></figure><figure class="shot"><a href="run/paper/overlays/p001_fig1_overlay.png" title="Open the full-size image"><img src="run/paper/overlays/p001_fig1_overlay.png" loading="lazy" decoding="async" alt="Overlay of what was read from Fig. 1"></a><figcaption>Overlay (click for full size)</figcaption></figure></div>
+<div class="block"><h4>Panel</h4><ul class="panels"><li><strong>Panel main</strong>: chromatogram; digitized</li></ul></div>
+<p class="links"><a href="run/paper/data/p001_fig1.csv">CSV of values</a> · <a href="run/paper/metadata/p001_fig1.json">metadata JSON</a></p>
+</article>
+</section>
+<section class="group" data-group="nodata"><h2>Nothing exported: unsupported or failed (2)</h2><p class="muted">No values were exported for these figures. The reason is given on each card.</p>
+<article class="card" id="fig5" data-group="nodata" data-search="paper.pdf paper p003_fig3 fig. 3 failed">
+<header><h3><a class="anchor" href="#fig5">Fig. 3</a> <span class="status st-failed">failed</span></h3><p class="src">paper.pdf · page 3 · <span class="muted">p003_fig3</span></p></header>
+<p class="caption">Fig. 1. A chromatogram.</p>
+<p class="reason"><span class="muted">Status:</span> reason for failed</p>
+<p class="reason"><span class="muted">Figure class:</span> chromatogram</p>
+<div class="shots"><figure class="shot"><a href="run/paper/figures/p003_fig3.png" title="Open the full-size image"><img src="run/paper/figures/p003_fig3.png" loading="lazy" decoding="async" alt="Figure crop of Fig. 3"></a><figcaption>Figure crop (click for full size)</figcaption></figure><figure class="shot"><a href="run/paper/overlays/p003_fig3_overlay.png" title="Open the full-size image"><img src="run/paper/overlays/p003_fig3_overlay.png" loading="lazy" decoding="async" alt="Overlay of what was read from Fig. 3"></a><figcaption>Overlay (click for full size)</figcaption></figure></div>
+<div class="block"><h4>Panel</h4><ul class="panels"><li><strong>Panel main</strong>: chromatogram; not digitized (failed)</li></ul></div>
+<p class="links"><a href="run/paper/metadata/p003_fig3.json">metadata JSON</a></p>
+</article>
+<article class="card" id="fig6" data-group="nodata" data-search="paper.pdf paper p005_fig5 fig. 5 unsupported">
+<header><h3><a class="anchor" href="#fig6">Fig. 5</a> <span class="status st-unsupported">unsupported</span></h3><p class="src">paper.pdf · page 5 · <span class="muted">p005_fig5</span></p></header>
+<p class="caption">Fig. 1. A chromatogram.</p>
+<p class="reason"><span class="muted">Status:</span> reason for unsupported</p>
+<p class="reason"><span class="muted">Figure class:</span> chromatogram</p>
+<div class="shots"><figure class="shot"><a href="run/paper/figures/p005_fig5.png" title="Open the full-size image"><img src="run/paper/figures/p005_fig5.png" loading="lazy" decoding="async" alt="Figure crop of Fig. 5"></a><figcaption>Figure crop (click for full size)</figcaption></figure><figure class="shot"><a href="run/paper/overlays/p005_fig5_overlay.png" title="Open the full-size image"><img src="run/paper/overlays/p005_fig5_overlay.png" loading="lazy" decoding="async" alt="Overlay of what was read from Fig. 5"></a><figcaption>Overlay (click for full size)</figcaption></figure></div>
+<div class="block"><h4>Panel</h4><ul class="panels"><li><strong>Panel main</strong>: chromatogram; not digitized (failed)</li></ul></div>
+<p class="links"><a href="run/paper/metadata/p005_fig5.json">metadata JSON</a></p>
+</article>
+</section>
+</main>
+<script>
+(function(){
+var bar=document.getElementById('filters');if(!bar)return;bar.hidden=false;
+var cards=[].slice.call(document.querySelectorAll('article.card'));
+var groups=[].slice.call(document.querySelectorAll('section.group'));
+var box=document.getElementById('q'),shown=document.getElementById('shown');
+function apply(){
+var pick=bar.querySelector('input[name=show]:checked'),want=pick?pick.value:'all',q=box.value.trim().toLowerCase(),n=0;
+cards.forEach(function(c){var ok=(want==='all'||c.getAttribute('data-group')===want)&&(!q||c.getAttribute('data-search').indexOf(q)>=0);c.hidden=!ok;if(ok)n++;});
+groups.forEach(function(g){g.hidden=!g.querySelector('article.card:not([hidden])');});
+shown.textContent=n+' of '+cards.length+' figures shown';}
+bar.addEventListener('change',apply);box.addEventListener('input',apply);apply();
+})();
+</script>
+</body>
+</html>

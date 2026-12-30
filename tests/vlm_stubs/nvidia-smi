@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+case "$*" in
+  *nounits*) echo "512" ;;
+  *name,memory.used,memory.total*) echo "NVIDIA RTX 6000 Ada Generation (stub), 30120 MiB, 49140 MiB" ;;
+  *) echo "nvidia-smi stub: one GPU (no real GPU in the dry run)" ;;
+esac

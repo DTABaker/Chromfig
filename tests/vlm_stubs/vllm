@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# stub for vllm: "serve --help=all", "--version", and "serve MODEL ... --port P --served-model-name N <options>".
+# An option set containing max_pixels "fails" (simulated out-of-memory exit); any other set starts fake_server.py.
+echo "[stub vllm] $*" >> "$STUB_LOG"
+if [[ "$1" == "--version" ]]; then echo "0.19.1 (stub)"; exit 0; fi
+if [[ "$1 $2" == "serve --help=all" ]]; then printf 'usage: vllm serve (stub)\n  --limit-mm-per-prompt\n  --mm-processor-kwargs\n  --enforce-eager\n  --max-model-len\n'; exit 0; fi
+[[ "$1" == serve ]] || exit 2
+shift; MODEL="$1"; shift
+PORT=""; NAME=""; HOST=""; ALL="$*"
+while [[ $# -gt 0 ]]; do
+  case "$1" in --port) PORT="$2"; shift ;; --served-model-name) NAME="$2"; shift ;; --host) HOST="$2"; shift ;; esac; shift
+done
+[[ "$HOST" == 127.0.0.1 ]] || { echo "stub vllm: refusing host '$HOST'"; exit 3; }
+echo "stub vllm: model $MODEL name $NAME port $PORT options: $ALL"
+if [[ "$ALL" == *"${STUB_FAIL_PATTERN-max_pixels}"* ]]; then sleep 2; echo "torch.OutOfMemoryError: CUDA out of memory (simulated by the stub for option sets containing ${STUB_FAIL_PATTERN-max_pixels})"; exit 1; fi
+sleep 1
+exec "$FAKE_PY" "$FAKE_SERVER" --host 127.0.0.1 --port "$PORT" --model "$NAME" $FAKE_SERVER_ARGS

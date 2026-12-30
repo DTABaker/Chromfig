@@ -1,0 +1,29 @@
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+artifacts/
+# lock files that Excel writes beside an open workbook
+~$*
+# output folders of the commands in the README, when they are run in the repository folder
+/out/
+/demo/
+/bench_*/
+/census_*/
+/*_tables/
+# the papers are not part of the repository
+*.pdf
+# a site file of the vision-model stage that holds a real account path (the example file is kept)
+/site.*
+src/chromfig/vlm/job/site.*
+!src/chromfig/vlm/job/site.*.example
+# files of the operating system and of editors
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

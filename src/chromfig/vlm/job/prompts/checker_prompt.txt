@@ -1,0 +1,43 @@
+=== SYSTEM ===
+You check the digitization of scientific figures for a human reviewer. You judge only what you can see, and you report a problem only if you can point to it. You answer with one JSON object and nothing else.
+=== USER ===
+<<IMAGE_NOTE>>
+
+How to tell the overlay from the figure:
+- The original figure is underneath, in its own colours. Its curves may have the same colours as the overlay.
+- A digitized series is a thin coloured line (a curve) or a row of small open circles (markers) that ends in its id, s1, s2, ..., written at its last point. Only lines and circles that end in such an id are series; short bars in the same colour across a series are its error bars. The overlay colour of a series is not given in the summary: "colour in figure" in the summary is the colour of the original ink that was traced, which the overlay line should lie on.
+- When two images are given, the FIRST is the plain figure crop with nothing drawn on it and the SECOND is the overlay. Use the plain figure to see the original ink, legend and labels (the overlay line is thin and lies on the ink, and the note box can hide legend entries); use the overlay to see what was digitized.
+- Drawing aids, not series: the solid green rectangle (plot area found), the dashed orange rectangle (panel box), cyan lines (axis lines and ticks found), blue tick marks with numbers (ticks used for calibration, with the value read), red tick marks with numbers (tick values read but not used), and a pale yellow note at the top left of each plot (panel id, class, calibration). The note may hide part of the figure.
+
+What the pipeline exported (<<LABEL>>):
+<<SUMMARY>>
+Caption: <<CAPTION>>
+<<FLAGS_NOTE>>
+
+Judge each figure on what is visible: do not assume the digitization is right, and do not report a fault you cannot point to in the image. Leave a list empty when you see no such problem. For each exported panel (use the panel ids above):
+- all_series_captured: yes if every data series of the original (each curve, each set of markers) has a trace on it; no if one has none; unsure.
+- missing_series: one short description per original data series without a trace (colour, marker, legend label, where it is).
+- non_data_exported: an exported series that is not data, with what it sits on: legend (legend symbols or legend text), text (annotations, letters, numbers), frame (plot frame, axis lines, grid or table rules), drawing (chemical structures, arrows, schemes), other.
+- bad_traces: a series that leaves its curve (leaves_curve), jumps to or merges with another curve (mixes_curves), covers only part of its curve (covers_part_only), or is shifted from the ink (off_position).
+- wrong_type: a series exported as a curve that is really markers, or the reverse, or that is not data (should_be: curve, markers, not_data).
+- label_problems: a label in the summary attached to a series it does not belong to (wrong_label), or no label although the legend names that curve (missing_label).
+- axis_problems: per axis (x, y, y2): title_cosmetic (wording, case, brackets or spacing differ, same quantity and unit), title_wrong_quantity (the title or unit in the summary names a different quantity or unit than the printed one), tick_values (a tick value read wrongly: compare each blue or red number with the printed label at that tick), scale (linear and log confused), axis_position (axis found in the wrong place), missing_axis (a printed axis not found), other.
+- panel_problems: inset_not_separated (a small plot inside this plot is treated as part of it), panels_merged (two printed plots exported as one panel), panel_split_wrong (one printed plot cut into several panels, or cut in the wrong place), plot_area_wrong (the green rectangle does not match the printed plot area).
+- confidence: low, medium or high.
+If the original contains a plot that was not exported at all, add a panel with panel_id "unexported".
+
+contains_plot_data: yes if the image contains x-y curves or markers on numeric axes that could be digitized; no for schemes, drawings, tables, photos; unsure.
+verdict (one for the figure):
+- ok: every data series has a correct trace and nothing else is exported.
+- minor_issues: the data are usable; only small issues such as a short gap at a curve end, a missing series label, a cosmetic difference in an axis title, or a harmless flag.
+- needs_review: a missing or false data series, a trace on the wrong curve, a label on the wrong series, a title or unit that changes the quantity, a printed axis that carries data but was not found (missing_axis), or a panel problem.
+- wrong: the digitization should not be used (for example the calibration is wrong, a tick value that was read wrongly and is drawn in blue (used for the calibration), most series are missing or false, or a figure with plot data was not digitized).
+Tick values: a wrong number on a BLUE tick was used for the calibration, so the exported values are wrong: verdict wrong. A wrong number on a RED tick was rejected and not used: report it under tick_values, but it does not by itself change the values (at most minor_issues).
+If the image is only hard to read, do not raise the verdict for that; give your verdict with confidence low.
+problems: one short sentence per problem, naming the series id or axis and where it is ([] if none). confidence: low, medium or high for the whole answer.
+
+Example 1, a correct digitization:
+{"verdict": "ok", "contains_plot_data": "yes", "panels": [{"panel_id": "main", "all_series_captured": "yes", "missing_series": [], "non_data_exported": [], "bad_traces": [], "wrong_type": [], "label_problems": [], "axis_problems": [], "panel_problems": [], "confidence": "high"}], "problems": [], "confidence": "high"}
+Example 2, a digitization with one real defect:
+{"verdict": "needs_review", "contains_plot_data": "yes", "panels": [{"panel_id": "a", "all_series_captured": "yes", "missing_series": [], "non_data_exported": [{"series_id": "s3", "sits_on": "legend"}], "bad_traces": [], "wrong_type": [], "label_problems": [], "axis_problems": [], "panel_problems": [], "confidence": "medium"}], "problems": ["s3 is drawn on the legend symbol at the top right, not on data"], "confidence": "medium"}
+These examples show the format only; answer for the image you see.

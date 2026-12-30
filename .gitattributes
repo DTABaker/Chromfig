@@ -1,0 +1,8 @@
+# Store and check out every file byte for byte: the hashes of the frozen source files and of the
+# files sent to the cluster depend on exact bytes.
+* -text
+
+# Payload and test data: exact bytes (hashes pinned in tests).
+src/chromfig/vlm/job/** -text
+tests/vlm_stubs/** -text
+tests/data/** -text

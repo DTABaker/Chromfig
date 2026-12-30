@@ -1,0 +1,16 @@
+# Pins: the library versions of the frozen measurements (freeze of 2026-11-13, development commit 1b826d8); direct dependencies of pyproject.toml only.
+pymupdf==2.1
+numpy==2.5.4
+scipy==1.18.1
+pillow==13.0.0
+matplotlib==3.11.2
+
+# Optional second OCR engine (extra "rapid" in pyproject.toml; needed only for --ocr-engine rapid,
+# combined or tesseract_rapid_titles). Uncomment to install:
+# rapidocr==3.10.0
+# onnxruntime==1.31.1
+
+# Tests (extra "test" in pyproject.toml):
+# pytest==9.2.0
+
+# Tesseract OCR is an external program, not a Python package; install it separately.

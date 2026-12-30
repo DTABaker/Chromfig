@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# stub for <venv>/bin/python: pip install creates the stub vllm; -c prints versions; pip freeze prints the lock
+echo "[stub venv_python] $*" >> "$STUB_LOG"
+VENV="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ "$1 $2 $3" == "-m pip install" ]]; then
+  sleep 1; cp "$STUB_DIR/vllm" "$VENV/bin/vllm"; chmod +x "$VENV/bin/vllm"; echo "stub: installed from lock"; exit 0
+elif [[ "$1 $2 $3" == "-m pip freeze" ]]; then echo "vllm==0.19.1 (stub)"; exit 0
+elif [[ "$1" == "-c" ]]; then
+  if [[ "$2" == *"cuda_available"* ]]; then printf 'python 3.13 (stub)\nvllm 0.19.1-stub\ntorch 2.10.0+cu129-stub cuda 12.9 cuda_available True\ntransformers 5.22.2-stub\n'
+  else echo "vllm 0.19.1-stub torch 2.10.0+cu129-stub cuda 12.9 transformers 5.22.2-stub"; fi; exit 0
+fi
+echo "stub venv python: unsupported $*" >&2; exit 1

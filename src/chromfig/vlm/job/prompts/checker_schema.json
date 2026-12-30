@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "digitization_check",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "contains_plot_data",
+    "panels",
+    "problems",
+    "confidence"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "minor_issues",
+        "needs_review",
+        "wrong"
+      ]
+    },
+    "contains_plot_data": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "unsure"
+      ]
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "panel_id",
+          "all_series_captured",
+          "missing_series",
+          "non_data_exported",
+          "bad_traces",
+          "wrong_type",
+          "label_problems",
+          "axis_problems",
+          "panel_problems",
+          "confidence"
+        ],
+        "properties": {
+          "panel_id": {
+            "type": "string"
+          },
+          "all_series_captured": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ]
+          },
+          "missing_series": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "non_data_exported": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "series_id",
+                "sits_on"
+              ],
+              "properties": {
+                "series_id": {
+                  "type": "string"
+                },
+                "sits_on": {
+                  "type": "string",
+                  "enum": [
+                    "legend",
+                    "text",
+                    "frame",
+                    "drawing",
+                    "other"
+                  ]
+                }
+              }
+            }
+          },
+          "bad_traces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "series_id",
+                "problem"
+              ],
+              "properties": {
+                "series_id": {
+                  "type": "string"
+                },
+                "problem": {
+                  "type": "string",
+                  "enum": [
+                    "leaves_curve",
+                    "mixes_curves",
+                    "covers_part_only",
+                    "off_position"
+                  ]
+                }
+              }
+            }
+          },
+          "wrong_type": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "series_id",
+                "should_be"
+              ],
+              "properties": {
+                "series_id": {
+                  "type": "string"
+                },
+                "should_be": {
+                  "type": "string",
+                  "enum": [
+                    "curve",
+                    "markers",
+                    "not_data"
+                  ]
+                }
+              }
+            }
+          },
+          "label_problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "series_id",
+                "problem"
+              ],
+              "properties": {
+                "series_id": {
+                  "type": "string"
+                },
+                "problem": {
+                  "type": "string",
+                  "enum": [
+                    "wrong_label",
+                    "missing_label"
+                  ]
+                }
+              }
+            }
+          },
+          "axis_problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "axis",
+                "problem"
+              ],
+              "properties": {
+                "axis": {
+                  "type": "string",
+                  "enum": [
+                    "x",
+                    "y",
+                    "y2"
+                  ]
+                },
+                "problem": {
+                  "type": "string",
+                  "enum": [
+                    "title_cosmetic",
+                    "title_wrong_quantity",
+                    "tick_values",
+                    "scale",
+                    "axis_position",
+                    "missing_axis",
+                    "other"
+                  ]
+                }
+              }
+            }
+          },
+          "panel_problems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "inset_not_separated",
+                "panels_merged",
+                "panel_split_wrong",
+                "plot_area_wrong"
+              ]
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  }
+}

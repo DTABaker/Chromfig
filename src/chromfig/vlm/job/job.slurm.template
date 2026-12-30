@@ -1,0 +1,16 @@
+#!/bin/bash
+# chromfig vision-model cross-check job, written by "chromfig vlm bundle --site". See README.md.
+#SBATCH --job-name=chromfig_vlm
+#SBATCH --partition={{PARTITION}}
+#SBATCH --gres={{GPU_REQUEST}}
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task={{CPUS}}
+#SBATCH --mem={{MEMORY}}
+#SBATCH --nice={{NICE}}
+#SBATCH --time={{TIME_LIMIT}}
+#SBATCH --signal=B:USR1@300
+#SBATCH --output={{ROOT}}/logs/chromfig_vlm_%j.out
+#SBATCH --error={{ROOT}}/logs/chromfig_vlm_%j.out
+export CHROMFIG_VLM_BUNDLE="${CHROMFIG_VLM_BUNDLE:-{{ROOT}}/bundles/{{BUNDLE_NAME}}}"
+exec bash "$CHROMFIG_VLM_BUNDLE/job/run_stages.sh"

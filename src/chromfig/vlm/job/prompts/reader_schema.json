@@ -1,0 +1,285 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "figure_reading",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "panels",
+    "notes"
+  ],
+  "properties": {
+    "panels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "panel_letter",
+          "is_inset",
+          "host_letter",
+          "plot_kind",
+          "box",
+          "x_axis",
+          "y_axis",
+          "y2_axis",
+          "n_series",
+          "series",
+          "legend",
+          "non_data"
+        ],
+        "properties": {
+          "panel_letter": {
+            "type": "string"
+          },
+          "is_inset": {
+            "type": "boolean"
+          },
+          "host_letter": {
+            "type": "string"
+          },
+          "plot_kind": {
+            "type": "string",
+            "enum": [
+              "xy_lines",
+              "xy_markers",
+              "xy_mixed",
+              "contour_map",
+              "waterfall_3d",
+              "stick_spectrum",
+              "bar_chart",
+              "table",
+              "scheme_or_drawing",
+              "other"
+            ]
+          },
+          "box": {
+            "$ref": "#/definitions/box"
+          },
+          "x_axis": {
+            "$ref": "#/definitions/axis_or_null"
+          },
+          "y_axis": {
+            "$ref": "#/definitions/axis_or_null"
+          },
+          "y2_axis": {
+            "$ref": "#/definitions/axis_or_null"
+          },
+          "n_series": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "color",
+                "line_style",
+                "marker_shape",
+                "marker_fill",
+                "legend_label",
+                "y_axis"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "curve",
+                    "markers",
+                    "markers_with_line",
+                    "fitted_line",
+                    "bars",
+                    "sticks",
+                    "unknown"
+                  ]
+                },
+                "color": {
+                  "type": "string"
+                },
+                "line_style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed",
+                    "dotted",
+                    "dash_dot",
+                    "none",
+                    "unknown"
+                  ]
+                },
+                "marker_shape": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "circle",
+                    "square",
+                    "triangle_up",
+                    "triangle_down",
+                    "diamond",
+                    "cross",
+                    "plus",
+                    "star",
+                    "asterisk",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "marker_fill": {
+                  "type": "string",
+                  "enum": [
+                    "filled",
+                    "open",
+                    "none",
+                    "unknown"
+                  ]
+                },
+                "legend_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "y_axis": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          },
+          "legend": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "present",
+              "entries",
+              "box"
+            ],
+            "properties": {
+              "present": {
+                "type": "boolean"
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "box": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/box"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "non_data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "text",
+                "box"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "annotation_text",
+                    "arrow",
+                    "chemical_structure",
+                    "table",
+                    "panel_letter",
+                    "peak_label",
+                    "other"
+                  ]
+                },
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "box": {
+                  "$ref": "#/definitions/box"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "box": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "axis_or_null": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "unit",
+            "scale",
+            "tick_labels"
+          ],
+          "properties": {
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scale": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "log",
+                "none",
+                "unknown"
+              ]
+            },
+            "tick_labels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

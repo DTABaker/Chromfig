@@ -1,0 +1,23 @@
+# Site file for the cluster job. Copy it, replace every <account>, and pass it to "chromfig vlm bundle --site".
+# Slurm partition that has the GPU nodes.
+PARTITION=bigTiger
+# GPU request in --gres form.
+GPU_REQUEST=gpu:rtx_6000:1
+# CPU cores for the job.
+CPUS=8
+# Memory for the job.
+MEMORY=64G
+# Wall-clock limit of the job (HH:MM:SS).
+TIME_LIMIT=01:30:00
+# Slurm nice value (a higher value yields to other users).
+NICE=100
+# Absolute working folder on the cluster (logs, bundles, results, environments).
+ROOT=/project/<account>/chromfig_vlm
+# Model repository on Hugging Face.
+MODEL_ID=Qwen/Qwen3.8-27B-FP8
+# Exact model revision (commit) that is downloaded and used.
+MODEL_REVISION=c3a462cc3d38cf351f3b26cbd763469eeb74ef81
+# Number of shards the figures are split into.
+SHARDS=4
+# Python that creates the vLLM environment.
+SERVER_BASE_PYTHON=/project/<account>/miniconda3/bin/python
